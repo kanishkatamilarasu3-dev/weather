@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkyPulse - Smart Weather Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header>
+
+            <div class="logo">
+                <span>☀</span> SkyPulse
+            </div>
+
+            <p>Weather at your fingertips</p>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome">
+
+            <h1>Discover Your City's Weather</h1>
+
+            <p>
+                Get real-time weather updates wherever you are.
+            </p>
+
+        </section>
+
+
+        <!-- SEARCH SECTION -->
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Enter city name (e.g. Chennai)"
+            >
+
+            <button onclick="getWeather()">
+                Search
+            </button>
+
+        </div>
+
+        <p id="message"></p>
+
+
+        <!-- CURRENT WEATHER CARD -->
+        <section class="weather-card" id="weatherCard">
+
+            <div class="weather-top">
+
+                <div>
+
+                    <p class="small-title">
+                        CURRENT WEATHER
+                    </p>
+
+                    <h2 id="cityName">
+                        City Name
+                    </h2>
+
+                    <p id="date">
+                        Search for a city
+                    </p>
+
+                </div>
+
+                <div class="weather-icon" id="weatherIcon">
+                    🌤️
+                </div>
+
+            </div>
+
+
+            <!-- TEMPERATURE -->
+            <div class="temperature">
+
+                <h1 id="temperature">
+                    --°C
+                </h1>
+
+                <p id="condition">
+                    Weather Condition
+                </p>
+
+            </div>
+
+
+            <!-- WEATHER DETAILS -->
+            <div class="weather-details">
+
+
+                <div class="detail">
+
+                    <span>💧</span>
+
+                    <div>
+
+                        <p>Humidity</p>
+
+                        <h3 id="humidity">
+                            --%
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <span>🌬️</span>
+
+                    <div>
+
+                        <p>Wind Speed</p>
+
+                        <h3 id="wind">
+                            -- km/h
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <span>🌡️</span>
+
+                    <div>
+
+                        <p>Feels Like</p>
+
+                        <h3 id="feels">
+                            --°C
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <span>☁️</span>
+
+                    <div>
+
+                        <p>Cloudiness</p>
+
+                        <h3 id="clouds">
+                            --%
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- HOURLY WEATHER FORECAST -->
+        <section class="forecast-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Hourly Forecast</h2>
+
+                    <p>
+                        Weather updates for the next 24 hours
+                    </p>
+
+                </div>
+
+                <span>🕒</span>
+
+            </div>
+
+
+            <div class="hourly-container" id="hourlyForecast">
+
+                <p>
+                    Search a city to view hourly forecast.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- TEMPERATURE GRAPH -->
+        <section class="graph-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Temperature Trends</h2>
+
+                    <p>
+                        See how temperature changes over time
+                    </p>
+
+                </div>
+
+                <span>📈</span>
+
+            </div>
+
+
+            <div class="chart-container">
+
+                <canvas id="temperatureChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SEARCH HISTORY -->
+        <section class="history-section">
+
+            <h3>Recent Searches</h3>
+
+            <div id="history" class="history-list">
+
+                <p>No recent searches</p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            <p>
+                Made with ❤️ | SkyPulse Weather Dashboard
+            </p>
+
+            <p>
+                Powered by OpenWeatherMap API
+            </p>
+
+        </footer>
+
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
